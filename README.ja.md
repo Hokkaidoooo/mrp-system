@@ -6,6 +6,8 @@
 
 多階層の部品表（BOM）を使った資材所要量計画を扱う Java 8・Struts2・Hibernate アプリケーションです。品目、BOM、在庫を登録し、最上位品目の計画発注量を入力すると、総所要量、予測在庫、計画オーダーを 13 個の期間枠で計算します。画面は JSP と Bootstrap、データベースは MySQL を使用します。計算部分はデータベースなしでテストできます。
 
+**保守状況：** このリポジトリは Java 8、Struts 2.3.37、Hibernate ORM 5.0.7 を使う旧世代の構成を保持しています。Apache Struts は 2.3.x 系列の保守終了日を 2019-09-12 と記載しており、Hibernate ORM 5.0 もサポート終了済みです。このプロジェクトは旧システム事例の学習と再現を目的とし、新しい本番サービスのひな形ではありません。[Struts の保守状況](https://struts.apache.org/eol-versions.html) と [Hibernate ORM 5.0 の保守状況](https://hibernate.org/orm/releases/5.0/) を参照してください。
+
 [手計算例とデプロイ検証記録](docs/optimization-validation.md) · [Windows と Linux の CI](.github/workflows/ci.yml)
 
 ## セットアップと実行

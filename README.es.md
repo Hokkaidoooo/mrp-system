@@ -6,6 +6,8 @@
 
 Aplicación Java 8, Struts2 e Hibernate para estudiar listas de materiales (BOM) de varios niveles, inventarios y necesidades de componentes. A partir de las órdenes planificadas de lanzamiento de los artículos de nivel superior, calcula necesidades brutas, existencias proyectadas y órdenes planificadas en 13 intervalos. Usa JSP y Bootstrap para la interfaz y MySQL para los datos. El cálculo puede probarse sin base de datos.
 
+**Estado de mantenimiento:** Este repositorio conserva una plataforma heredada con Java 8, Struts 2.3.37 e Hibernate ORM 5.0.7. Apache Struts indica que la rama 2.3.x terminó su mantenimiento el 2019-09-12, y Hibernate ORM 5.0 también llegó al final de su vida útil. El proyecto sirve para aprender y reproducir un caso de sistema heredado, y no es una plantilla para desplegar un servicio nuevo en producción. Consulta el [estado de Struts](https://struts.apache.org/eol-versions.html) y el [estado de Hibernate ORM 5.0](https://hibernate.org/orm/releases/5.0/).
+
 [Ejemplos resueltos y pruebas de despliegue](docs/optimization-validation.md) · [CI en Windows y Linux](.github/workflows/ci.yml)
 
 ## Preparación y ejecución

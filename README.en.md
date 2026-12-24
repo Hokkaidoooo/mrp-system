@@ -6,6 +6,8 @@
 
 A Java 8, Struts2, and Hibernate application for exploring multi-level bills of materials (BOMs), inventory, and material requirements. Enter planned order releases for top-level items; the system calculates gross requirements, inventory projections, and planned orders over 13 period slots. JSP and Bootstrap provide the interface, MySQL stores inputs and results, and the calculation core can be tested without a database.
 
+**Maintenance status:** This repository preserves a legacy Java 8 stack with Struts 2.3.37 and Hibernate ORM 5.0.7. Apache Struts lists the 2.3.x branch as end-of-life since 2019-09-12, and Hibernate ORM 5.0 has also reached end-of-life. The project is for learning and reproducing a legacy-system case, and is not a template for a new production service. See the [Struts support status](https://struts.apache.org/eol-versions.html) and [Hibernate ORM 5.0 support status](https://hibernate.org/orm/releases/5.0/).
+
 [Worked examples and deployment verification](docs/optimization-validation.md) · [Windows and Linux CI](.github/workflows/ci.yml)
 
 ## Set up and run
