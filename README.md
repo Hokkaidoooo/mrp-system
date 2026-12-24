@@ -8,6 +8,8 @@
 
 计算逻辑与数据库访问分开，适合阅读多层 BOM 的需求传递，并用不依赖数据库的计算测试核对规则。页面使用 JSP 与 Bootstrap，数据库使用 MySQL。
 
+**维护状态：** 本仓库保留 Java 8、Struts 2.3.37 与 Hibernate ORM 5.0.7 的遗留技术栈。Apache Struts 将 2.3.x 列为 2019-09-12 结束维护，Hibernate ORM 5.0 也已结束维护。此项目适合学习和复现遗留系统案例，不作为新生产服务的部署模板。详见 [Struts 支持状态](https://struts.apache.org/eol-versions.html) 与 [Hibernate ORM 5.0 支持状态](https://hibernate.org/orm/releases/5.0/)。
+
 ## 模块与计算过程
 
 | 模块 | 当前作用 | 阅读入口 |
