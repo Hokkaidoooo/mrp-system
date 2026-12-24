@@ -10,6 +10,19 @@
 
 **维护状态：** 本仓库保留 Java 8、Struts 2.3.37 与 Hibernate ORM 5.0.7 的遗留技术栈。Apache Struts 将 2.3.x 列为 2019-09-12 结束维护，Hibernate ORM 5.0 也已结束维护。此项目适合学习和复现遗留系统案例，不作为新生产服务的部署模板。详见 [Struts 支持状态](https://struts.apache.org/eol-versions.html) 与 [Hibernate ORM 5.0 支持状态](https://hibernate.org/orm/releases/5.0/)。
 
+## 无数据库计算示例
+
+下面的算例直接复用 `MrpCalculationService`，无需连接数据库。期 1 的 A 计划下达量为 10，B、C 的单位用量分别为 2 和 3，二者再共同组成 D。
+
+| 物料 | 父项用量 | 期 1 计划下达量 |
+| --- | --- | ---: |
+| A | 顶层输入 | 10 |
+| B | A × 2 | 20 |
+| C | A × 3 | 30 |
+| D | B × 4 + C × 5 | 230 |
+
+因此 D 的计算为 `20 × 4 + 30 × 5 = 230`。测试还会反转 BOM 和物料输入顺序，并核对结果保持不变。对应实现见 [多层展开测试](test/service/MrpCalculationServiceTest.java)。
+
 ## 模块与计算过程
 
 | 模块 | 当前作用 | 阅读入口 |

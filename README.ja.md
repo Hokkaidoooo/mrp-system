@@ -8,6 +8,19 @@
 
 **保守状況：** このリポジトリは Java 8、Struts 2.3.37、Hibernate ORM 5.0.7 を使う旧世代の構成を保持しています。Apache Struts は 2.3.x 系列の保守終了日を 2019-09-12 と記載しており、Hibernate ORM 5.0 もサポート終了済みです。このプロジェクトは旧システム事例の学習と再現を目的とし、新しい本番サービスのひな形ではありません。[Struts の保守状況](https://struts.apache.org/eol-versions.html) と [Hibernate ORM 5.0 の保守状況](https://hibernate.org/orm/releases/5.0/) を参照してください。
 
+## データベースを使わない計算例
+
+この例はテストと同じ `MrpCalculationService` を使用し、データベース接続は不要です。第 1 期の A の計画下達数は 10 です。B と C はそれぞれ A を 2 個、3 個使用し、どちらも D の構成品目です。
+
+| 品目 | 親品目の使用数 | 第 1 期の計画下達数 |
+| --- | --- | ---: |
+| A | 最上位入力 | 10 |
+| B | A × 2 | 20 |
+| C | A × 3 | 30 |
+| D | B × 4 + C × 5 | 230 |
+
+D は `20 × 4 + 30 × 5 = 230` となります。テストでは BOM と品目の入力順を逆にしても結果が変わらないことも確認します。[多階層計算テスト](test/service/MrpCalculationServiceTest.java)を参照してください。
+
 [手計算例とデプロイ検証記録](docs/optimization-validation.md) · [Windows と Linux の CI](.github/workflows/ci.yml)
 
 ## セットアップと実行

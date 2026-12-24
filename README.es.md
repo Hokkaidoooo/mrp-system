@@ -8,6 +8,19 @@ Aplicación Java 8, Struts2 e Hibernate para estudiar listas de materiales (BOM)
 
 **Estado de mantenimiento:** Este repositorio conserva una plataforma heredada con Java 8, Struts 2.3.37 e Hibernate ORM 5.0.7. Apache Struts indica que la rama 2.3.x terminó su mantenimiento el 2019-09-12, y Hibernate ORM 5.0 también llegó al final de su vida útil. El proyecto sirve para aprender y reproducir un caso de sistema heredado, y no es una plantilla para desplegar un servicio nuevo en producción. Consulta el [estado de Struts](https://struts.apache.org/eol-versions.html) y el [estado de Hibernate ORM 5.0](https://hibernate.org/orm/releases/5.0/).
 
+## Ejemplo de cálculo sin base de datos
+
+Este caso usa el mismo `MrpCalculationService` que las pruebas y no necesita una base de datos. En el periodo 1, la orden planificada de A es 10. B y C consumen 2 y 3 unidades de A, respectivamente, y ambos son componentes de D.
+
+| Artículo | Consumo del padre | Orden planificada en el periodo 1 |
+| --- | --- | ---: |
+| A | Entrada de nivel superior | 10 |
+| B | A × 2 | 20 |
+| C | A × 3 | 30 |
+| D | B × 4 + C × 5 | 230 |
+
+El cálculo de D es `20 × 4 + 30 × 5 = 230`. La prueba también invierte el orden de entrada de la BOM y los artículos, y confirma que el resultado no cambia. Consulta la [prueba de cálculo multinivel](test/service/MrpCalculationServiceTest.java).
+
 [Ejemplos resueltos y pruebas de despliegue](docs/optimization-validation.md) · [CI en Windows y Linux](.github/workflows/ci.yml)
 
 ## Preparación y ejecución

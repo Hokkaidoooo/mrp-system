@@ -8,6 +8,19 @@ A Java 8, Struts2, and Hibernate application for exploring multi-level bills of 
 
 **Maintenance status:** This repository preserves a legacy Java 8 stack with Struts 2.3.37 and Hibernate ORM 5.0.7. Apache Struts lists the 2.3.x branch as end-of-life since 2019-09-12, and Hibernate ORM 5.0 has also reached end-of-life. The project is for learning and reproducing a legacy-system case, and is not a template for a new production service. See the [Struts support status](https://struts.apache.org/eol-versions.html) and [Hibernate ORM 5.0 support status](https://hibernate.org/orm/releases/5.0/).
 
+## Database-free calculation example
+
+This case calls the same `MrpCalculationService` used by the tests and needs no database. In period 1, the planned release for A is 10. B and C use 2 and 3 units of A respectively, and both are components of D.
+
+| Item | Parent usage | Period 1 planned order release |
+| --- | --- | ---: |
+| A | Top-level input | 10 |
+| B | A × 2 | 20 |
+| C | A × 3 | 30 |
+| D | B × 4 + C × 5 | 230 |
+
+D is calculated as `20 × 4 + 30 × 5 = 230`. The test also reverses the BOM and item input order and confirms that the result stays the same. See the [multi-level calculation test](test/service/MrpCalculationServiceTest.java).
+
 [Worked examples and deployment verification](docs/optimization-validation.md) · [Windows and Linux CI](.github/workflows/ci.yml)
 
 ## Set up and run
